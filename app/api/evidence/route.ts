@@ -172,7 +172,8 @@ async function requestLabels(intervention: string, field: "generic_name" | "bran
   const url = new URL("https://api.fda.gov/drug/label.json");
   url.searchParams.set(
     "search",
-    `openfda.${field}.exact:\"${intervention.toUpperCase()}\"`,
+    // quotes or backslashes in the name would break out of the exact-match phrase
+    `openfda.${field}.exact:\"${intervention.replace(/["\\]/g, " ").replace(/\s+/g, " ").trim().toUpperCase()}\"`,
   );
   url.searchParams.set("sort", "effective_time:desc");
   url.searchParams.set("limit", "5");

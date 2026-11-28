@@ -54,6 +54,14 @@ test("输入校验：坏 JSON、没填疾病、检索词超过 120 字都回 400
   assert.equal((await post({ condition: "a".repeat(120) })).status, 200);
 });
 
+test("openFDA 检索词：药名里的双引号和反斜杠被清掉，不会弄坏精确匹配", async () => {
+  const calls = stubUpstream({ "clinicaltrials.gov": emptyTrials, "api.fda.gov": () => json({ results: [] }) });
+  await post({ condition: "Obesity", intervention: ' sema"glu\\tide ' });
+  const fda = calls.filter((u) => u.hostname === "api.fda.gov").map((u) => u.searchParams.get("search"));
+  assert.ok(fda.length > 0);
+  for (const q of fda) assert.match(q, /\.exact:"SEMA GLU TIDE"$/);
+});
+
 test("ClinicalTrials.gov 检索参数：去掉双引号、按最后更新时间倒序、每页 12 条", async () => {
   const calls = stubUpstream({ "clinicaltrials.gov": emptyTrials, "api.fda.gov": () => json({ results: [] }) });
   await post({ condition: '  Obesity"Type 2  ', intervention: ' sema"glutide ' });

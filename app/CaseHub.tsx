@@ -27,7 +27,7 @@ export default function CaseHub(){
   const [scores,setScores]=useState<Record<string,number>>({});
   // localStorage is client-only; syncing it in an effect avoids an SSR hydration mismatch
   // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(()=>{try{setScores(JSON.parse(localStorage.getItem("mystery-scores")||"{}"))}catch{}},[]);
+  useEffect(()=>{try{const v=JSON.parse(localStorage.getItem("mystery-scores")||"{}");if(v&&typeof v==="object"&&!Array.isArray(v))setScores(v)}catch{}},[]);   // "null" or an array would crash the shelf
   function finish(id:string,score:number){const next={...scores,[id]:Math.max(scores[id]||0,score)};setScores(next);localStorage.setItem("mystery-scores",JSON.stringify(next))}
   if(active==="zx017")return <div><button className="hub-back" onClick={()=>setActive("hub")}>← 案件大厅</button><MysteryGame onFinish={s=>finish("zx017",s)}/></div>;
   if(active==="cryo07")return <div><button className="hub-back ice" onClick={()=>setActive("hub")}>← 案件大厅</button><SecondCase onFinish={s=>finish("cryo07",s)}/></div>;

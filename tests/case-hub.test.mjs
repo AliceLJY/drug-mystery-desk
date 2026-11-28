@@ -71,3 +71,13 @@ test("localStorage 里是坏 JSON 时大厅照常显示", async () => {
   assert.equal(hub.text().match(/未结案/g).length, 7);
   await hub.unmount();
 });
+
+test("localStorage 里是 null 或数组时大厅照常显示，不白屏", async () => {
+  for (const bad of ["null", "[1,2]"]) {
+    localStorage.setItem(STORAGE_KEY, bad);
+    const hub = await mount("CaseHub");
+    assert.match(hub.text(), /选择一宗悬案/);
+    assert.equal(hub.text().match(/未结案/g).length, 7);
+    await hub.unmount();
+  }
+});
