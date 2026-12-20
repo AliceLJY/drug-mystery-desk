@@ -6,7 +6,7 @@
 
 一个以临床试验舞弊为题材的探案游戏。阅读证物，连接线索，击破证词——只有完整证据链才能结案。
 
-**在线游玩：https://aliceljy.github.io/drug-mystery-desk/** ——手机和电脑浏览器都能直接打开，不用安装任何东西。
+**在线游玩：https://drug-mystery-desk.aliceljy.xyz/** ——手机和电脑浏览器都能直接打开，不用安装任何东西。
 
 ## 七宗悬案
 

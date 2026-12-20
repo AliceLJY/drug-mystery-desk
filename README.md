@@ -6,7 +6,7 @@ Started by Codex — OpenAI's cloud coding agent — and then handed to Minis, t
 
 药研悬案局 — a detective game set inside clinical-trial fraud. Read the exhibits, connect the clues, break the testimony; only a complete evidence chain closes a case.
 
-**Play online: https://aliceljy.github.io/drug-mystery-desk/** — opens in any phone or desktop browser, nothing to install.
+**Play online: https://drug-mystery-desk.aliceljy.xyz/** — opens in any phone or desktop browser, nothing to install.
 
 ## The Cases
 
